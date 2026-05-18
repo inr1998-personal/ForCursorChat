@@ -389,6 +389,36 @@
       color: #6b7280;
     }
 
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .toc-card a {
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .toc-card ul {
+      margin: 0;
+      padding-left: 1.1em;
+    }
+
+    .toc-card li {
+      margin-bottom: 8px;
+    }
+
+    .case-card + .case-card {
+      margin-top: 18px;
+    }
+
+    .source-list {
+      margin: 10px 0 0;
+      padding-left: 1.1em;
+    }
+
     .muted {
       color: #6b7280;
       font-size: 0.95rem;
@@ -442,6 +472,30 @@
         この資料は、企画を作ったあとに「何を基準に見直せばいいのか」を学ぶための入門ドキュメントです。
         フレームワークを暗記することよりも、<strong>企画の良し悪しを判断する順番</strong>がつかめるように作っています。
       </p>
+
+      <div class="card" style="margin-top: 22px;">
+        <h2>目次</h2>
+        <div class="toc-grid">
+          <div class="soft-card toc-card">
+            <ul>
+              <li><a href="#concept-map">知識の樹形図</a></li>
+              <li><a href="#section-1">1. 課題設定</a></li>
+              <li><a href="#section-2">2. 顧客理解</a></li>
+              <li><a href="#section-3">3. 市場・競合理解</a></li>
+              <li><a href="#section-4">4. STP / ポジショニング</a></li>
+            </ul>
+          </div>
+          <div class="soft-card toc-card">
+            <ul>
+              <li><a href="#section-5">5. 施策設計</a></li>
+              <li><a href="#section-6">6. KPI設計</a></li>
+              <li><a href="#how-to-study">この6つをどう学ぶか</a></li>
+              <li><a href="#case-studies">広告マーケティング事例の分析例</a></li>
+              <li><a href="#references">参考にした情報源</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
 
       <div class="hero-grid">
         <div class="tree-card">
@@ -1127,7 +1181,224 @@
       </div>
     </section>
 
-    <section class="reference-section">
+    <section class="section" id="case-studies">
+      <h2>広告マーケティング事例の分析例</h2>
+      <p>
+        ここでは実際の企業キャンペーンを、上で学んだ6つの観点で分解して見ます。
+        <strong>事実部分は企業公式の一次情報に基づき、分析部分はその事実をもとにした読み解き</strong>として書いています。
+      </p>
+      <div class="note">
+        <strong>読み方</strong><br>
+        まず「一次情報で確認できる事実」を見てから、「なぜこの施策がそう設計されているのか」を6つの観点で追うと理解しやすいです。
+        KPIは企業が詳細を開示していないことも多いため、その場合は「企画担当ならどう置くか」という例で示しています。
+      </div>
+
+      <div class="card case-card">
+        <h3>事例1: Coca-Cola「Share a Coke」(2025)</h3>
+        <p class="muted">型: マスブランド × パーソナライズ × デジタル / 店頭連動</p>
+
+        <div class="note">
+          <strong>一次情報で確認できる事実</strong>
+          <ul class="source-list">
+            <li>2011年にオーストラリアで始まった企画が、2025年にGen Z向けに再展開された。<sup>[13]</sup></li>
+            <li>名前入りの缶やボトルを店頭展開し、世界120か国超で順次ローンチする。<sup>[13]</sup></li>
+            <li>アプリとQRコードからデジタルハブへ誘導し、追加の名前カスタマイズや「Share a Coke Memory Maker」で個別動画を作れる。<sup>[13]</sup></li>
+            <li>施策はフィルム、インフルエンサー、屋外広告、McDonald'sでのバンドルなどに広がっている。<sup>[13]</sup></li>
+          </ul>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="soft-card">
+            <h4>6つの観点での分析</h4>
+            <table>
+              <tr>
+                <th>課題設定</th>
+                <td>デジタル中心の接触が増える中で、Gen Zにとって「リアルに気持ちを伝えるきっかけ」をどう作るかが課題です。</td>
+              </tr>
+              <tr>
+                <th>顧客理解</th>
+                <td>一次情報でも、Gen Zが「本物のつながり」「自分が見られている感覚」を求めていることが明示されています。</td>
+              </tr>
+              <tr>
+                <th>市場・競合</th>
+                <td>飲料そのものの機能差だけで戦うのでなく、共有行動や思い出づくりの文脈に持ち込むことで、ブランドの意味を強くしています。</td>
+              </tr>
+              <tr>
+                <th>STP</th>
+                <td>主対象はGen Z。ポジションは「ただ飲むコーラ」ではなく、「誰かに気持ちを渡す小さなきっかけ」です。</td>
+              </tr>
+              <tr>
+                <th>施策設計</th>
+                <td>Productは名前入りパッケージ、Placeは店頭やMcDonald's、Promotionはフィルム・インフルエンサー・屋外広告、さらにQRでデジタル体験に接続しています。</td>
+              </tr>
+              <tr>
+                <th>KPIの置き方</th>
+                <td>店頭での指名購入比率、QR読み取り率、カスタマイズ完了率、UGC投稿量、Gen Zセグメントの売上増分などが有力です。</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="soft-card">
+            <h4>この事例から学べること</h4>
+            <ul class="checklist">
+              <li>商品そのものを「広告媒体」にできると、接触の自然さが増えます。</li>
+              <li>店頭で見つける、名前を選ぶ、カスタムする、共有する、という一連のジャーニーが一本でつながっています。</li>
+              <li>マスブランドでも、個人化された体験を入れると参加感が強まります。</li>
+            </ul>
+
+            <div class="note" style="margin-top: 12px;">
+              <strong>企画の型として再利用するなら</strong><br>
+              「日用品・低関与商材でも、商品自体に“共有したくなる理由”を埋め込めないか」と考えると応用しやすいです。
+            </div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top: 18px;">
+          <strong>一次情報</strong>
+          <ul class="source-list">
+            <li>The Coca-Cola Company, <em>Iconic ‘Share a Coke’ is Back for a New Generation</em>.<sup>[13]</sup></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card case-card">
+        <h3>事例2: Nike「So Win」(2025)</h3>
+        <p class="muted">型: ブランドポジショニング × 大型マス広告 × 文化的メッセージ</p>
+
+        <div class="note">
+          <strong>一次情報で確認できる事実</strong>
+          <ul class="source-list">
+            <li>「So Win」はSuper Bowl LIXで公開されたNikeの新しいブランドアンセムです。<sup>[14]</sup></li>
+            <li>女性アスリートに向けられる「目立つな」「態度を出すな」といった社会的ノイズを正面から扱っています。<sup>[14]</sup></li>
+            <li>60秒のアンセムに加え、athlete extensions、静止画、ソーシャルメディアキャンペーンで構成されています。<sup>[14]</sup></li>
+            <li>Jordan Chiles、Caitlin Clark、Sabrina Ionescu、Sha'Carri Richardson、A'ja Wilson、Sophia Wilsonらが登場します。<sup>[14]</sup></li>
+          </ul>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="soft-card">
+            <h4>6つの観点での分析</h4>
+            <table>
+              <tr>
+                <th>課題設定</th>
+                <td>女性アスリートの活躍は広がっているのに、周囲の期待や固定観念が自己表現や評価の邪魔をする。この緊張をNikeがどう言語化するかが課題です。</td>
+              </tr>
+              <tr>
+                <th>顧客理解</th>
+                <td>「実力を出してもまだ雑音がある」という感情を捉え、勝つことや前に出ることを肯定してほしい層に刺さる設計です。</td>
+              </tr>
+              <tr>
+                <th>市場・競合</th>
+                <td>スポーツブランドが広く“応援”を語る中で、Nikeはより強く、勝利欲や自己主張を肯定する立場を取っています。立場の鮮明さ自体が差別化です。</td>
+              </tr>
+              <tr>
+                <th>STP</th>
+                <td>主対象は女性アスリートとその支持層。ポジションは「静かに励ますブランド」ではなく、「全力で勝ちに行く姿勢を正面から支持するブランド」です。</td>
+              </tr>
+              <tr>
+                <th>施策設計</th>
+                <td>Super Bowlで一気に認知を取り、続けて拡張動画・静止画・SNSで文脈を深める構成です。大きな舞台で話題化し、その後に理解を積み上げています。</td>
+              </tr>
+              <tr>
+                <th>KPIの置き方</th>
+                <td>広告想起、ブランド好意度、女性スポーツ支持層での共感度、SNS会話量、関連プロダクトやカテゴリーページへの流入などが考えられます。</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="soft-card">
+            <h4>この事例から学べること</h4>
+            <ul class="checklist">
+              <li>強いブランド広告は、商品説明より先に「どの立場を取るか」をはっきりさせます。</li>
+              <li>ターゲットの不満や抑圧を正面から言語化できると、メッセージの解像度が上がります。</li>
+              <li>マス広告は広く薄くするだけでなく、むしろ立場を鮮明にするためにも使えます。</li>
+            </ul>
+
+            <div class="note" style="margin-top: 12px;">
+              <strong>企画の型として再利用するなら</strong><br>
+              「顧客が普段は言い切れない不満や違和感を、ブランドが代わりに言葉にできないか」を考えると、ポジショニング設計に使えます。
+            </div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top: 18px;">
+          <strong>一次情報</strong>
+          <ul class="source-list">
+            <li>NIKE, Inc., <em>Nike’s New “So Win” Brand Anthem Celebrates the Power of Sport</em>.<sup>[14]</sup></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card case-card">
+        <h3>事例3: Spotify「Wrapped」(2025)</h3>
+        <p class="muted">型: 1st-party data活用 × パーソナライズ × 共有される年次イベント化</p>
+
+        <div class="note">
+          <strong>一次情報で確認できる事実</strong>
+          <ul class="source-list">
+            <li>Spotifyは2025 Wrappedを、ユーザーの1年のリスニングを現実世界にも広げる年次グローバルキャンペーンとして展開しています。<sup>[12]</sup></li>
+            <li>2025年版は「visual mixtape」デザインを採用し、7億人超のファンに向けた表現だと説明されています。<sup>[12]</sup></li>
+            <li>30以上の市場で50前後の設置物やポップアップを展開し、写真撮影やライブ体験などのリアル接点を作っています。<sup>[12]</sup></li>
+            <li>Wrapped PartyやFC Barcelonaとの連動など、友人・ファンコミュニティとの共有を強める仕掛けも含まれています。<sup>[12]</sup></li>
+          </ul>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="soft-card">
+            <h4>6つの観点での分析</h4>
+            <table>
+              <tr>
+                <th>課題設定</th>
+                <td>音楽配信は日常に溶け込みやすい反面、年末に「今年の自分」として振り返る理由がなければ、ただの便利なツールで終わりやすい。そこで利用履歴を文化的なイベントに変えています。</td>
+              </tr>
+              <tr>
+                <th>顧客理解</th>
+                <td>人は音楽の好みを単なる再生履歴ではなく、自分らしさや仲間との会話の材料として扱います。Wrappedはその自己表現欲を使っています。</td>
+              </tr>
+              <tr>
+                <th>市場・競合</th>
+                <td>配信サービスは機能比較に寄りやすいですが、Spotifyは「私はこう聴いた」という物語に変えることで、比較軸そのものをずらしています。</td>
+              </tr>
+              <tr>
+                <th>STP</th>
+                <td>主対象は既存ユーザーと音楽ファンダム。ポジションは「音楽を聴く場所」だけでなく、「自分の音楽体験を語れる場所」です。</td>
+              </tr>
+              <tr>
+                <th>施策設計</th>
+                <td>アプリ内の個別体験を中心に、街中の設置物、パートナーシップ、共有機能、友人とのParty体験までつなげています。データがそのままクリエイティブ素材になっています。</td>
+              </tr>
+              <tr>
+                <th>KPIの置き方</th>
+                <td>Wrapped閲覧率、SNS共有率、再訪率、年末年始のアクティブ率、ブランド言及量、休眠ユーザーの再活性などが重要です。</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="soft-card">
+            <h4>この事例から学べること</h4>
+            <ul class="checklist">
+              <li>1st-party dataは分析用だけでなく、顧客が見たくなるコンテンツにもなります。</li>
+              <li>「結果を返す」だけでなく、「人に話したくなる形にする」と拡散しやすくなります。</li>
+              <li>アプリ内体験とリアルイベントをつなげると、デジタル施策が文化イベントに近づきます。</li>
+            </ul>
+
+            <div class="note" style="margin-top: 12px;">
+              <strong>企画の型として再利用するなら</strong><br>
+              顧客データがあるサービスなら、「集める」より先に「どう返すと顧客が喜ぶか」を考えると、CRMとブランド体験を一緒に強くできます。
+            </div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top: 18px;">
+          <strong>一次情報</strong>
+          <ul class="source-list">
+            <li>Spotify Newsroom, <em>How Our 2025 Wrapped Campaign Turns Your Year in Listening Into a Global Celebration</em>.<sup>[12]</sup></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="reference-section" id="references">
       <h2>参考にした情報源</h2>
       <p>
         下の資料をもとに、初心者向けに要点を整理して日本語で再構成しています。
@@ -1183,9 +1454,22 @@
           Section 2.3, <em>Purpose and Structure of the Marketing Plan</em>.<br>
           <a href="https://openstax.org/books/principles-marketing/pages/2-3-purpose-and-structure-of-the-marketing-plan">https://openstax.org/books/principles-marketing/pages/2-3-purpose-and-structure-of-the-marketing-plan</a>
         </li>
+        <li>
+          Spotify Newsroom, <em>How Our 2025 Wrapped Campaign Turns Your Year in Listening Into a Global Celebration</em>.<br>
+          <a href="https://newsroom.spotify.com/2025-12-03/wrapped-marketing-campaign/">https://newsroom.spotify.com/2025-12-03/wrapped-marketing-campaign/</a>
+        </li>
+        <li>
+          The Coca-Cola Company, <em>Iconic ‘Share a Coke’ is Back for a New Generation</em>.<br>
+          <a href="https://www.coca-colacompany.com/media-center/iconic-share-a-coke-is-back-for-a-new-generation">https://www.coca-colacompany.com/media-center/iconic-share-a-coke-is-back-for-a-new-generation</a>
+        </li>
+        <li>
+          NIKE, Inc., <em>Nike’s New “So Win” Brand Anthem Celebrates the Power of Sport</em>.<br>
+          <a href="https://about.nike.com/en/newsroom/releases/nike-so-win-brand-anthem">https://about.nike.com/en/newsroom/releases/nike-so-win-brand-anthem</a>
+        </li>
       </ol>
       <p class="footer-note">
         注: ファネルやジャーニーには複数の流儀があります。この資料では、初学者が自己レビューしやすいように、認知・比較検討・購入・継続の4段階に簡略化しています。<sup>[8][9]</sup>
+        また、事例分析の一次情報として特に参照したのは <sup>[12][13][14]</sup> です。
       </p>
     </section>
   </main>
