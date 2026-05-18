@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>マーケティング企画の自己レビュー用 基礎知識ガイド</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --paper: #ffffff;
+      --ink: #1f2937;
+      --sub: #4b5563;
+      --line: #d8e0ef;
+      --brand: #1d4ed8;
+      --brand-soft: #dbeafe;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --warn: #92400e;
+      --warn-soft: #fef3c7;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+      --max: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(29, 78, 216, 0.08), transparent 28%),
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 22%),
+        var(--bg);
+      line-height: 1.8;
+    }
+
+    a {
+      color: var(--brand);
+    }
+
+    .page {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 32px auto 64px;
+    }
+
+    .hero,
+    .section,
+    .reference-section {
+      background: var(--paper);
+      border: 1px solid rgba(216, 224, 239, 0.8);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .hero {
+      padding: 36px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      line-height: 1.35;
+      margin: 0 0 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-top: 14px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2rem);
+    }
+
+    h3 {
+      font-size: 1.16rem;
+    }
+
+    p,
+    li {
+      color: var(--sub);
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      max-width: 72ch;
+    }
+
+    .hero-grid,
+    .grid-2,
+    .grid-3,
+    .mini-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .hero-grid {
+      grid-template-columns: 1.3fr 1fr;
+      margin-top: 28px;
+    }
+
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mini-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card,
+    .soft-card,
+    .note,
+    .step,
+    .tree-card {
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .card {
+      padding: 20px;
+    }
+
+    .soft-card {
+      padding: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
+    }
+
+    .note {
+      padding: 16px 18px;
+      background: #f8fafc;
+    }
+
+    .note strong {
+      color: var(--ink);
+    }
+
+    .section {
+      padding: 30px;
+      margin-bottom: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .number {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .section-subtitle {
+      margin-top: 4px;
+      color: var(--sub);
+      font-size: 0.98rem;
+    }
+
+    .concept-box {
+      padding: 18px 20px;
+      border-left: 5px solid var(--brand);
+      background: linear-gradient(90deg, rgba(219, 234, 254, 0.7), rgba(219, 234, 254, 0.18));
+      border-radius: 14px;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .concept-box strong {
+      color: var(--brand);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      list-style: none;
+      margin: 14px 0 0;
+    }
+
+    .chip-list li {
+      margin: 0;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f8fbff;
+      color: var(--ink);
+      font-size: 0.93rem;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      padding: 14px 12px;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      background: linear-gradient(180deg, #fff, #f9fbff);
+    }
+
+    .step::after {
+      content: "→";
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #94a3b8;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .step:last-child::after {
+      content: none;
+    }
+
+    .step strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .tree-card {
+      padding: 18px 20px;
+    }
+
+    .tree {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .tree ul {
+      list-style: none;
+      margin: 10px 0 0 12px;
+      padding-left: 18px;
+      border-left: 2px solid #cbd5e1;
+    }
+
+    .tree li {
+      list-style: none;
+      margin: 10px 0;
+      position: relative;
+      color: var(--sub);
+    }
+
+    .tree li::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 0.9em;
+      width: 12px;
+      height: 0;
+      border-top: 2px solid #cbd5e1;
+    }
+
+    .tree > li::before {
+      display: none;
+    }
+
+    .tree strong {
+      color: var(--ink);
+    }
+
+    .diagram {
+      overflow: auto;
+      padding: 8px;
+      background: linear-gradient(180deg, #fbfdff 0%, #f5f8ff 100%);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    th,
+    td {
+      padding: 14px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f8fbff;
+      color: var(--ink);
+      width: 26%;
+    }
+
+    tr:last-child td,
+    tr:last-child th {
+      border-bottom: none;
+    }
+
+    .example-bad {
+      border-left: 5px solid #dc2626;
+      background: #fff5f5;
+    }
+
+    .example-good {
+      border-left: 5px solid #059669;
+      background: #f0fdf4;
+    }
+
+    .example-bad strong {
+      color: #991b1b;
+    }
+
+    .example-good strong {
+      color: #065f46;
+    }
+
+    .checklist {
+      margin: 0;
+      padding-left: 1.1em;
+    }
+
+    .checklist li {
+      margin-bottom: 8px;
+    }
+
+    .reference-section {
+      padding: 30px;
+    }
+
+    .ref-list {
+      padding-left: 1.2em;
+      margin: 0;
+    }
+
+    .ref-list li {
+      margin-bottom: 14px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 0.95rem;
+      color: #6b7280;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .toc-card a {
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .toc-card ul {
+      margin: 0;
+      padding-left: 1.1em;
+    }
+
+    .toc-card li {
+      margin-bottom: 8px;
+    }
+
+    .case-card + .case-card {
+      margin-top: 18px;
+    }
+
+    .source-list {
+      margin: 10px 0 0;
+      padding-left: 1.1em;
+    }
+
+    .muted {
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-2,
+      .grid-3,
+      .mini-grid,
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .step::after {
+        content: "↓";
+        right: 50%;
+        top: auto;
+        bottom: -12px;
+        transform: translateX(50%);
+      }
+
+      .step:last-child::after {
+        content: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(calc(100% - 20px), var(--max));
+      }
+
+      .hero,
+      .section,
+      .reference-section {
+        padding: 20px;
+      }
+
+      .section-head {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <span class="tag">初心者向け・自己レビュー用</span>
+      <h1>マーケティング企画の自己レビュー用<br>基礎知識ガイド</h1>
+      <p class="lead">
+        この資料は、企画を作ったあとに「何を基準に見直せばいいのか」を学ぶための入門ドキュメントです。
+        フレームワークを暗記することよりも、<strong>企画の良し悪しを判断する順番</strong>がつかめるように作っています。
+      </p>
+
+      <div class="card" style="margin-top: 22px;">
+        <h2>目次</h2>
+        <div class="toc-grid">
+          <div class="soft-card toc-card">
+            <ul>
+              <li><a href="#concept-map">知識の樹形図</a></li>
+              <li><a href="#section-1">1. 課題設定</a></li>
+              <li><a href="#section-2">2. 顧客理解</a></li>
+              <li><a href="#section-3">3. 市場・競合理解</a></li>
+              <li><a href="#section-4">4. STP / ポジショニング</a></li>
+            </ul>
+          </div>
+          <div class="soft-card toc-card">
+            <ul>
+              <li><a href="#section-5">5. 施策設計</a></li>
+              <li><a href="#section-6">6. KPI設計</a></li>
+              <li><a href="#how-to-study">この6つをどう学ぶか</a></li>
+              <li><a href="#case-studies">広告マーケティング事例の分析例</a></li>
+              <li><a href="#references">参考にした情報源</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="tree-card">
+          <h2>まず全体像</h2>
+          <p>企画の自己レビューは、次の6つを上から順に見ると整理しやすいです。</p>
+          <ol class="checklist">
+            <li><strong>課題設定</strong> - 何の問題を解く企画か</li>
+            <li><strong>顧客理解</strong> - 誰が、なぜ動くのか</li>
+            <li><strong>市場・競合理解</strong> - 市場の流れと他社との差</li>
+            <li><strong>STP / ポジショニング</strong> - 誰に絞り、どう違いを作るか</li>
+            <li><strong>施策設計</strong> - 何を、どの接点で、どう届けるか</li>
+            <li><strong>KPI設計</strong> - 何ができたら成功か</li>
+          </ol>
+        </div>
+
+        <div class="soft-card">
+          <h2>この資料の使い方</h2>
+          <ul class="checklist">
+            <li>最初に各概念の意味をざっくりつかむ</li>
+            <li>次に「分解された要素」を見る</li>
+            <li>最後に「企画を見るときの質問」で自己レビューする</li>
+          </ul>
+          <div class="note" style="margin-top: 14px;">
+            <strong>ひとことで言うと：</strong><br>
+            企画とは、<strong>誰の課題を、どんな価値で、どう届け、何を成果とするか</strong>を決める設計です。<sup>[1][2]</sup>
+          </div>
+        </div>
+      </div>
+
+      <div class="flow" aria-label="6つの観点の流れ">
+        <div class="step"><strong>1. 課題設定</strong><span>解くべき問題を定める</span></div>
+        <div class="step"><strong>2. 顧客理解</strong><span>顧客の行動理由を知る</span></div>
+        <div class="step"><strong>3. 市場・競合</strong><span>外部環境を把握する</span></div>
+        <div class="step"><strong>4. STP</strong><span>狙う相手と立ち位置を決める</span></div>
+        <div class="step"><strong>5. 施策設計</strong><span>接点と打ち手を組み立てる</span></div>
+        <div class="step"><strong>6. KPI</strong><span>成功条件を数字にする</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="concept-map">
+      <h2>知識の樹形図</h2>
+      <p>最初はこの木を頭に入れておくと、企画を見直すときに迷いにくくなります。</p>
+      <div class="tree-card">
+        <ul class="tree">
+          <li>
+            <strong>マーケティング企画の自己レビュー</strong>
+            <ul>
+              <li>
+                <strong>課題設定</strong>
+                <ul>
+                  <li>現状と理想の差</li>
+                  <li>誰の問題か</li>
+                  <li>マーケティングで解けるか</li>
+                </ul>
+              </li>
+              <li>
+                <strong>顧客理解</strong>
+                <ul>
+                  <li>属性</li>
+                  <li>行動</li>
+                  <li>動機・不安・きっかけ</li>
+                  <li>インサイト</li>
+                </ul>
+              </li>
+              <li>
+                <strong>市場・競合理解</strong>
+                <ul>
+                  <li>Customer</li>
+                  <li>Competitor</li>
+                  <li>Company</li>
+                  <li>市場規模・成長・トレンド</li>
+                </ul>
+              </li>
+              <li>
+                <strong>STP</strong>
+                <ul>
+                  <li>Segmentation</li>
+                  <li>Targeting</li>
+                  <li>Positioning</li>
+                </ul>
+              </li>
+              <li>
+                <strong>施策設計</strong>
+                <ul>
+                  <li>4P</li>
+                  <li>顧客接点</li>
+                  <li>ジャーニー / ファネル</li>
+                  <li>実行計画</li>
+                </ul>
+              </li>
+              <li>
+                <strong>KPI設計</strong>
+                <ul>
+                  <li>目的と数字の対応</li>
+                  <li>期間</li>
+                  <li>先行指標と結果指標</li>
+                  <li>改善の見る場所</li>
+                </ul>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="section-1">
+      <div class="section-head">
+        <div class="number">1</div>
+        <div>
+          <h2>課題設定</h2>
+          <p class="section-subtitle">「やること」を決める前に、「何の問題を解くか」を決める段階です。</p>
+        </div>
+      </div>
+
+      <div class="concept-box">
+        <strong>大きい概念：</strong>
+        課題設定とは、<strong>現状と理想の差</strong>を言葉にし、その差を埋めるために企画が必要かを定めることです。
+        企画は手段なので、課題より先にSNS施策や広告案を決めるとズレやすくなります。<sup>[2][3]</sup>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>ブレイクダウン</h3>
+          <table>
+            <tr>
+              <th>現状</th>
+              <td>いま何が起きているか。例: 新規会員は増えているが初回購入率が低い。</td>
+            </tr>
+            <tr>
+              <th>理想</th>
+              <td>どうなっていてほしいか。例: 初回購入率を上げたい。</td>
+            </tr>
+            <tr>
+              <th>差分</th>
+              <td>現状と理想の差。ここが「課題」の中心です。</td>
+            </tr>
+            <tr>
+              <th>原因仮説</th>
+              <td>なぜ差があるのか。認知不足か、比較段階で負けているのか、導線が悪いのか。</td>
+            </tr>
+            <tr>
+              <th>担当範囲</th>
+              <td>その差はマーケティングで解けるか。商品品質や在庫の問題なら別の打ち手も必要です。</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>良い課題の条件</h3>
+          <ul class="checklist">
+            <li>誰の問題かが明確</li>
+            <li>数字や事実で把握できる</li>
+            <li>目的とつながっている</li>
+            <li>マーケティングで動かせる余地がある</li>
+            <li>期間が意識されている</li>
+          </ul>
+
+          <ul class="chip-list">
+            <li>As-Is / To-Be / Gap</li>
+            <li>問題と手段を分ける</li>
+            <li>SMARTに近づける</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mini-grid" style="margin-top: 18px;">
+        <div class="note example-bad">
+          <strong>よくあるズレた書き方</strong><br>
+          「SNSを強化する」「キャンペーンを打つ」<br>
+          これは課題ではなく、すでに手段です。
+        </div>
+        <div class="note example-good">
+          <strong>課題としてよい書き方</strong><br>
+          「20代の新規流入はあるが、比較段階で不安が解消されず購入に進まない」
+        </div>
+      </div>
+
+      <div class="note" style="margin-top: 18px;">
+        <strong>企画を見るときの質問</strong>
+        <ul class="checklist">
+          <li>この企画は、何の問題を解こうとしているか一文で言えるか。</li>
+          <li>その問題は「思いつき」ではなく、データや観察から言えているか。</li>
+          <li>その問題は、本当にマーケティングの打ち手で改善できるか。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="section-2">
+      <div class="section-head">
+        <div class="number">2</div>
+        <div>
+          <h2>顧客理解</h2>
+          <p class="section-subtitle">顧客のプロフィールだけでなく、「なぜその行動を取るのか」まで見る段階です。</p>
+        </div>
+      </div>
+
+      <div class="concept-box">
+        <strong>大きい概念：</strong>
+        顧客理解とは、<strong>顧客の行動・気持ち・判断基準</strong>を知ることです。
+        年齢や性別だけでは弱く、購買の前に何を感じ、何を不安に思い、何がきっかけで動くのかまで見ていきます。<sup>[3][4]</sup>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>ブレイクダウン</h3>
+          <table>
+            <tr>
+              <th>属性</th>
+              <td>年齢、職業、家族構成など。出発点にはなるが、これだけでは弱いです。</td>
+            </tr>
+            <tr>
+              <th>行動</th>
+              <td>いつ、どこで、何を見て、どう比較し、何でやめるのか。</td>
+            </tr>
+            <tr>
+              <th>動機</th>
+              <td>何を得たいのか。便利さ、安心、節約、自己表現など。</td>
+            </tr>
+            <tr>
+              <th>障壁</th>
+              <td>価格不安、面倒さ、情報不足、比較の難しさなど。</td>
+            </tr>
+            <tr>
+              <th>インサイト</th>
+              <td>本人もそのまま言語化していない本音。たとえば「高い物を買いたい」のではなく「失敗したくない」など。</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>ペルソナとインサイトの違い</h3>
+          <p><strong>ペルソナ</strong>は「どんな人か」を具体化する道具です。</p>
+          <p><strong>インサイト</strong>は「なぜその人がそう動くか」を理解するための考え方です。</p>
+          <div class="note" style="margin-top: 12px;">
+            ペルソナだけ作っても、行動理由が分からないと施策に落ちません。<br>
+            逆に、インサイトだけで人物像が曖昧だと、誰向けの企画かぼやけます。
+          </div>
+          <ul class="chip-list">
+            <li>属性</li>
+            <li>文脈</li>
+            <li>動機</li>
+            <li>障壁</li>
+            <li>購入トリガー</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagram" style="margin-top: 18px;">
+        <svg viewBox="0 0 960 210" role="img" aria-label="顧客理解の簡単な図">
+          <rect x="20" y="50" width="160" height="110" rx="18" fill="#dbeafe" stroke="#93c5fd"/>
+          <text x="100" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#1e3a8a">刺激</text>
+          <text x="100" y="122" text-anchor="middle" font-size="16" fill="#1e3a8a">広告・口コミ・価格</text>
+
+          <rect x="240" y="20" width="220" height="170" rx="18" fill="#ecfeff" stroke="#99f6e4"/>
+          <text x="350" y="58" text-anchor="middle" font-size="22" font-weight="700" fill="#115e59">顧客の頭の中</text>
+          <text x="350" y="92" text-anchor="middle" font-size="16" fill="#115e59">価値観</text>
+          <text x="350" y="118" text-anchor="middle" font-size="16" fill="#115e59">不安・期待</text>
+          <text x="350" y="144" text-anchor="middle" font-size="16" fill="#115e59">比較のしかた</text>
+
+          <rect x="520" y="50" width="160" height="110" rx="18" fill="#fef3c7" stroke="#fcd34d"/>
+          <text x="600" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#92400e">行動</text>
+          <text x="600" y="122" text-anchor="middle" font-size="16" fill="#92400e">調べる・買う・やめる</text>
+
+          <rect x="740" y="50" width="200" height="110" rx="18" fill="#f3e8ff" stroke="#d8b4fe"/>
+          <text x="840" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="#6b21a8">学ぶべきこと</text>
+          <text x="840" y="122" text-anchor="middle" font-size="16" fill="#6b21a8">何が行動を変えるのか</text>
+
+          <line x1="180" y1="105" x2="240" y2="105" stroke="#94a3b8" stroke-width="3"/>
+          <line x1="460" y1="105" x2="520" y2="105" stroke="#94a3b8" stroke-width="3"/>
+          <line x1="680" y1="105" x2="740" y2="105" stroke="#94a3b8" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <div class="note" style="margin-top: 18px;">
+        <strong>企画を見るときの質問</strong>
+        <ul class="checklist">
+          <li>誰のことを言っているのか、顔が浮かぶ程度に具体的か。</li>
+          <li>その人が動く理由と、動かない理由の両方が書けているか。</li>
+          <li>「この商品は良い」ではなく、「この人には何が価値なのか」で語れているか。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="section-3">
+      <div class="section-head">
+        <div class="number">3</div>
+        <div>
+          <h2>市場・競合理解</h2>
+          <p class="section-subtitle">顧客だけを見るのではなく、市場の流れと他社との関係も一緒に見る段階です。</p>
+        </div>
+      </div>
+
+      <div class="concept-box">
+        <strong>大きい概念：</strong>
+        市場・競合理解とは、<strong>顧客、競合、自社の3つを同時に見る</strong>ことです。
+        これが抜けると、顧客に合っていても勝ちにくい企画や、自社では実行できない企画になりがちです。<sup>[2][5][6]</sup>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>3Cで見る</h3>
+          <table>
+            <tr>
+              <th>Customer</th>
+              <td>どんな需要があり、何に困っていて、何を基準に選ぶのか。</td>
+            </tr>
+            <tr>
+              <th>Competitor</th>
+              <td>競合は誰か。何を強みにしていて、どこで勝っているか。</td>
+            </tr>
+            <tr>
+              <th>Company</th>
+              <td>自社は何ができて、何が弱いか。ブランド、価格、販売網、実行力など。</td>
+            </tr>
+          </table>
+          <p class="muted">3Cは、Kenichi Ohmaeが広めた考え方として知られています。<sup>[5][6]</sup></p>
+        </div>
+
+        <div class="card">
+          <h3>市場を見るときの最低限</h3>
+          <ul class="checklist">
+            <li>市場は伸びているか、縮んでいるか</li>
+            <li>どんなトレンドがあるか</li>
+            <li>顧客の比較対象は何か</li>
+            <li>直接競合以外の代替手段は何か</li>
+            <li>自社に勝ち筋がある場所はどこか</li>
+          </ul>
+          <ul class="chip-list">
+            <li>市場規模</li>
+            <li>成長率</li>
+            <li>トレンド</li>
+            <li>競争軸</li>
+            <li>勝ち筋</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagram" style="margin-top: 18px;">
+        <svg viewBox="0 0 940 280" role="img" aria-label="3Cの図">
+          <polygon points="470,20 160,240 780,240" fill="#f8fbff" stroke="#cbd5e1" stroke-width="2"/>
+
+          <circle cx="470" cy="70" r="62" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>
+          <text x="470" y="64" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">Customer</text>
+          <text x="470" y="92" text-anchor="middle" font-size="15" fill="#1e3a8a">需要・困りごと</text>
+
+          <circle cx="235" cy="205" r="62" fill="#fef3c7" stroke="#fcd34d" stroke-width="2"/>
+          <text x="235" y="199" text-anchor="middle" font-size="24" font-weight="700" fill="#92400e">Company</text>
+          <text x="235" y="227" text-anchor="middle" font-size="15" fill="#92400e">自社の強み</text>
+
+          <circle cx="705" cy="205" r="62" fill="#ecfeff" stroke="#99f6e4" stroke-width="2"/>
+          <text x="705" y="199" text-anchor="middle" font-size="24" font-weight="700" fill="#115e59">Competitor</text>
+          <text x="705" y="227" text-anchor="middle" font-size="15" fill="#115e59">他社の強み</text>
+
+          <rect x="352" y="135" width="236" height="72" rx="16" fill="#f3e8ff" stroke="#d8b4fe"/>
+          <text x="470" y="166" text-anchor="middle" font-size="20" font-weight="700" fill="#6b21a8">勝ち筋</text>
+          <text x="470" y="191" text-anchor="middle" font-size="15" fill="#6b21a8">3つが重なる場所を探す</text>
+        </svg>
+      </div>
+
+      <div class="note" style="margin-top: 18px;">
+        <strong>企画を見るときの質問</strong>
+        <ul class="checklist">
+          <li>顧客ニーズだけでなく、競合がどう満たしているかも見ているか。</li>
+          <li>自社の強みで本当に実行・継続できるか。</li>
+          <li>その企画の勝ち筋は「市場」「競合」「自社」のどこから説明できるか。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="section-4">
+      <div class="section-head">
+        <div class="number">4</div>
+        <div>
+          <h2>STP / ポジショニング</h2>
+          <p class="section-subtitle">「誰にでも」ではなく、「誰に」「どう違って見えるか」を決める段階です。</p>
+        </div>
+      </div>
+
+      <div class="concept-box">
+        <strong>大きい概念：</strong>
+        STPとは、<strong>市場を分ける（Segmentation）→狙う相手を決める（Targeting）→頭の中での立ち位置を決める（Positioning）</strong>という流れです。
+        企画が弱く見える理由の多くは、ターゲットが広すぎるか、違いが曖昧なことにあります。<sup>[4][7]</sup>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Segmentation</h3>
+          <p>市場を似たニーズや行動で分けます。</p>
+          <ul class="checklist">
+            <li>属性で分ける</li>
+            <li>行動で分ける</li>
+            <li>ニーズで分ける</li>
+            <li>利用場面で分ける</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Targeting</h3>
+          <p>どの層に資源を集中するか決めます。</p>
+          <ul class="checklist">
+            <li>魅力があるか</li>
+            <li>伸びるか</li>
+            <li>自社に合うか</li>
+            <li>届かせやすいか</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Positioning</h3>
+          <p>顧客の頭の中で、どう違って覚えられたいかを決めます。</p>
+          <ul class="checklist">
+            <li>何が違いか</li>
+            <li>その違いは顧客に意味があるか</li>
+            <li>競合がすぐ真似できるか</li>
+            <li>一言で説明できるか</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="soft-card">
+          <h3>ポジショニング文の型</h3>
+          <p>
+            <strong>「誰に」「何を」「なぜ自社なのか」</strong>が一文で言えると、企画全体がぶれにくくなります。<sup>[7]</sup>
+          </p>
+          <div class="note">
+            例:<br>
+            「忙しい一人暮らしの社会人に向けて、手早く栄養が取れて後片付けも楽な冷凍食を提供する。外食より罪悪感が少なく、コンビニより続けやすいことが強み。」
+          </div>
+        </div>
+
+        <div class="soft-card">
+          <h3>ありがちな失敗</h3>
+          <ul class="checklist">
+            <li>ターゲットが広すぎて、誰にも刺さらない</li>
+            <li>違いが「高品質」だけで抽象的</li>
+            <li>競合比較をせず、独自性を言ったつもりになる</li>
+            <li>自社の言いたいことだけで、顧客の意味が薄い</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top: 18px;">
+        <strong>企画を見るときの質問</strong>
+        <ul class="checklist">
+          <li>「誰に向けた企画か」を狭めて言えるか。</li>
+          <li>「競合ではなく、なぜこれを選ぶのか」が言えるか。</li>
+          <li>その違いは顧客にとって価値があるか。それとも企業都合の特徴か。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="section-5">
+      <div class="section-head">
+        <div class="number">5</div>
+        <div>
+          <h2>施策設計</h2>
+          <p class="section-subtitle">狙う相手と立ち位置が決まったら、接点ごとの打ち手に落とす段階です。</p>
+        </div>
+      </div>
+
+      <div class="concept-box">
+        <strong>大きい概念：</strong>
+        施策設計とは、<strong>価値を実際の接点に変える作業</strong>です。
+        ここでは主に、4Pと顧客ジャーニー / ファネルの考え方が役立ちます。<sup>[3][8][9]</sup>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>4Pで施策を分解する</h3>
+          <table>
+            <tr>
+              <th>Product</th>
+              <td>何を売るか。商品、中身、パッケージ、体験。</td>
+            </tr>
+            <tr>
+              <th>Price</th>
+              <td>いくらで売るか。価格水準、値引き、支払いのしやすさ。</td>
+            </tr>
+            <tr>
+              <th>Place</th>
+              <td>どこで買えるか。EC、店舗、アプリ、代理店など。</td>
+            </tr>
+            <tr>
+              <th>Promotion</th>
+              <td>どう伝えるか。広告、PR、SNS、メール、販促など。</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3>顧客ジャーニー / ファネルで見る</h3>
+          <p>
+            ファネルは、顧客が<strong>認知 → 比較検討 → 購入 → 継続</strong>へ進む流れを単純化した見方です。
+            実際の行動はもっと行ったり来たりしますが、施策の抜け漏れを見つけるのに役立ちます。<sup>[8][9]</sup>
+          </p>
+          <ul class="chip-list">
+            <li>認知</li>
+            <li>比較検討</li>
+            <li>購入</li>
+            <li>継続 / ロイヤルティ</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="diagram" style="margin-top: 18px;">
+        <svg viewBox="0 0 980 260" role="img" aria-label="ファネルと施策の図">
+          <polygon points="90,30 890,30 720,210 260,210" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+          <line x1="320" y1="30" x2="320" y2="210" stroke="#bfdbfe" stroke-width="2"/>
+          <line x1="520" y1="30" x2="520" y2="210" stroke="#bfdbfe" stroke-width="2"/>
+          <line x1="680" y1="30" x2="680" y2="210" stroke="#bfdbfe" stroke-width="2"/>
+
+          <text x="205" y="90" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">認知</text>
+          <text x="205" y="126" text-anchor="middle" font-size="16" fill="#1e3a8a">広告 / PR / SNS</text>
+
+          <text x="420" y="90" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">比較検討</text>
+          <text x="420" y="126" text-anchor="middle" font-size="16" fill="#1e3a8a">LP / 口コミ / 事例</text>
+
+          <text x="600" y="90" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">購入</text>
+          <text x="600" y="126" text-anchor="middle" font-size="16" fill="#1e3a8a">導線 / 価格 / 申込</text>
+
+          <text x="760" y="90" text-anchor="middle" font-size="24" font-weight="700" fill="#1e3a8a">継続</text>
+          <text x="760" y="126" text-anchor="middle" font-size="16" fill="#1e3a8a">CRM / メール / 体験改善</text>
+
+          <text x="490" y="240" text-anchor="middle" font-size="16" fill="#475569">
+            施策は単発で考えるより、「どの段階を動かすか」で設計すると整理しやすい
+          </text>
+        </svg>
+      </div>
+
+      <div class="grid-2" style="margin-top: 18px;">
+        <div class="note">
+          <strong>施策設計で見るポイント</strong>
+          <ul class="checklist">
+            <li>顧客の不安に対して、対応する打ち手があるか</li>
+            <li>伝える内容と、売り方と、買いやすさがつながっているか</li>
+            <li>認知だけ強くて、購入導線が弱くなっていないか</li>
+          </ul>
+        </div>
+        <div class="note">
+          <strong>初心者が覚えるべきこと</strong>
+          <ul class="checklist">
+            <li>施策は広告だけではない</li>
+            <li>価格や販売場所も企画の一部</li>
+            <li>ジャーニーを見ないと、施策が点になりやすい</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top: 18px;">
+        <strong>企画を見るときの質問</strong>
+        <ul class="checklist">
+          <li>この施策は、顧客のどの段階を動かすためのものか。</li>
+          <li>4Pのうち、どこを変えているのか。</li>
+          <li>メッセージだけでなく、買いやすさや体験まで設計できているか。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="section-6">
+      <div class="section-head">
+        <div class="number">6</div>
+        <div>
+          <h2>KPI設計</h2>
+          <p class="section-subtitle">企画の「成功」を数字にして、改善できる状態にする段階です。</p>
+        </div>
+      </div>
+
+      <div class="concept-box">
+        <strong>大きい概念：</strong>
+        KPI設計とは、<strong>目的に直結する重要な数字を選び、目標値と期間を置くこと</strong>です。
+        ただ数字を並べるのではなく、何を見れば企画の成否や詰まりどころが分かるかを決めます。<sup>[10][11]</sup>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>まず知るべき違い</h3>
+          <table>
+            <tr>
+              <th>Metric</th>
+              <td>測っている数字そのもの。例: PV、クリック数、会員登録数。</td>
+            </tr>
+            <tr>
+              <th>KPI</th>
+              <td>目的に直結し、目標値と期間がある重要指標。例: 3か月で初回購入率を15%から22%へ。</td>
+            </tr>
+          </table>
+          <p class="muted">すべてのKPIはメトリクスですが、すべてのメトリクスがKPIではありません。<sup>[10]</sup></p>
+        </div>
+
+        <div class="card">
+          <h3>KPIを置くときの基本</h3>
+          <ul class="checklist">
+            <li>目的とつながっている</li>
+            <li>数えられる</li>
+            <li>期間がある</li>
+            <li>改善の打ち手につながる</li>
+            <li>多すぎない</li>
+          </ul>
+
+          <ul class="chip-list">
+            <li>目標</li>
+            <li>基準値</li>
+            <li>目標値</li>
+            <li>期間</li>
+            <li>改善責任者</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 18px;">
+        <h3>ファネル別のKPI例</h3>
+        <table>
+          <tr>
+            <th>段階</th>
+            <td><strong>例となるKPI</strong></td>
+          </tr>
+          <tr>
+            <th>認知</th>
+            <td>指名検索数、認知率、リーチ、新規流入比率</td>
+          </tr>
+          <tr>
+            <th>比較検討</th>
+            <td>LP到達率、資料請求率、レビュー閲覧率、カート投入率</td>
+          </tr>
+          <tr>
+            <th>購入</th>
+            <td>購入率、申込完了率、CPA、CAC、売上</td>
+          </tr>
+          <tr>
+            <th>継続</th>
+            <td>継続率、解約率、リピート率、LTV、紹介率</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="note" style="margin-top: 18px;">
+        <strong>企画を見るときの質問</strong>
+        <ul class="checklist">
+          <li>何ができたら「成功」と言うのか明確か。</li>
+          <li>その数字は、目的に近いか。それともただ取れる数字か。</li>
+          <li>悪化したとき、どこを改善すべきか分かるKPI設計になっているか。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="how-to-study">
+      <h2>この6つをどう学ぶか</h2>
+      <div class="grid-2">
+        <div class="soft-card">
+          <h3>おすすめの学習順</h3>
+          <ol class="checklist">
+            <li>課題設定</li>
+            <li>顧客理解</li>
+            <li>市場・競合</li>
+            <li>STP</li>
+            <li>施策設計</li>
+            <li>KPI設計</li>
+          </ol>
+          <p>
+            この順がおすすめなのは、後ろの概念ほど前の前提に依存するからです。
+            たとえばKPIは、どの顧客にどの施策を打つかが決まらないと置きにくいです。
+          </p>
+        </div>
+
+        <div class="soft-card">
+          <h3>1本の企画を自己レビューするときの順番</h3>
+          <ol class="checklist">
+            <li>問題設定は合っているか</li>
+            <li>顧客理解は浅くないか</li>
+            <li>競合比較が抜けていないか</li>
+            <li>狙う相手が広すぎないか</li>
+            <li>施策が顧客行動に合っているか</li>
+            <li>成功条件が数字で置けているか</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="note" style="margin-top: 18px;">
+        <strong>覚え方のコツ</strong><br>
+        各フレームワークを単体で暗記するより、<strong>「この知識がないと何を見落とすのか」</strong>で覚えると実務で使いやすくなります。
+        たとえば、STPがないとターゲットが広がり、KPIがないと良し悪しが感覚になりやすい、という形です。
+      </div>
+    </section>
+
+    <section class="section" id="case-studies">
+      <h2>広告マーケティング事例の分析例</h2>
+      <p>
+        ここでは実際の企業キャンペーンを、上で学んだ6つの観点で分解して見ます。
+        <strong>事実部分は企業公式の一次情報に基づき、分析部分はその事実をもとにした読み解き</strong>として書いています。
+      </p>
+      <div class="note">
+        <strong>読み方</strong><br>
+        まず「一次情報で確認できる事実」を見てから、「なぜこの施策がそう設計されているのか」を6つの観点で追うと理解しやすいです。
+        KPIは企業が詳細を開示していないことも多いため、その場合は「企画担当ならどう置くか」という例で示しています。
+      </div>
+
+      <div class="card case-card">
+        <h3>事例1: Coca-Cola「Share a Coke」(2025)</h3>
+        <p class="muted">型: マスブランド × パーソナライズ × デジタル / 店頭連動</p>
+
+        <div class="note">
+          <strong>一次情報で確認できる事実</strong>
+          <ul class="source-list">
+            <li>2011年にオーストラリアで始まった企画が、2025年にGen Z向けに再展開された。<sup>[13]</sup></li>
+            <li>名前入りの缶やボトルを店頭展開し、世界120か国超で順次ローンチする。<sup>[13]</sup></li>
+            <li>アプリとQRコードからデジタルハブへ誘導し、追加の名前カスタマイズや「Share a Coke Memory Maker」で個別動画を作れる。<sup>[13]</sup></li>
+            <li>施策はフィルム、インフルエンサー、屋外広告、McDonald'sでのバンドルなどに広がっている。<sup>[13]</sup></li>
+          </ul>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="soft-card">
+            <h4>6つの観点での分析</h4>
+            <table>
+              <tr>
+                <th>課題設定</th>
+                <td>デジタル中心の接触が増える中で、Gen Zにとって「リアルに気持ちを伝えるきっかけ」をどう作るかが課題です。</td>
+              </tr>
+              <tr>
+                <th>顧客理解</th>
+                <td>一次情報でも、Gen Zが「本物のつながり」「自分が見られている感覚」を求めていることが明示されています。</td>
+              </tr>
+              <tr>
+                <th>市場・競合</th>
+                <td>飲料そのものの機能差だけで戦うのでなく、共有行動や思い出づくりの文脈に持ち込むことで、ブランドの意味を強くしています。</td>
+              </tr>
+              <tr>
+                <th>STP</th>
+                <td>主対象はGen Z。ポジションは「ただ飲むコーラ」ではなく、「誰かに気持ちを渡す小さなきっかけ」です。</td>
+              </tr>
+              <tr>
+                <th>施策設計</th>
+                <td>Productは名前入りパッケージ、Placeは店頭やMcDonald's、Promotionはフィルム・インフルエンサー・屋外広告、さらにQRでデジタル体験に接続しています。</td>
+              </tr>
+              <tr>
+                <th>KPIの置き方</th>
+                <td>店頭での指名購入比率、QR読み取り率、カスタマイズ完了率、UGC投稿量、Gen Zセグメントの売上増分などが有力です。</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="soft-card">
+            <h4>この事例から学べること</h4>
+            <ul class="checklist">
+              <li>商品そのものを「広告媒体」にできると、接触の自然さが増えます。</li>
+              <li>店頭で見つける、名前を選ぶ、カスタムする、共有する、という一連のジャーニーが一本でつながっています。</li>
+              <li>マスブランドでも、個人化された体験を入れると参加感が強まります。</li>
+            </ul>
+
+            <div class="note" style="margin-top: 12px;">
+              <strong>企画の型として再利用するなら</strong><br>
+              「日用品・低関与商材でも、商品自体に“共有したくなる理由”を埋め込めないか」と考えると応用しやすいです。
+            </div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top: 18px;">
+          <strong>一次情報</strong>
+          <ul class="source-list">
+            <li>The Coca-Cola Company, <em>Iconic ‘Share a Coke’ is Back for a New Generation</em>.<sup>[13]</sup></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card case-card">
+        <h3>事例2: Nike「So Win」(2025)</h3>
+        <p class="muted">型: ブランドポジショニング × 大型マス広告 × 文化的メッセージ</p>
+
+        <div class="note">
+          <strong>一次情報で確認できる事実</strong>
+          <ul class="source-list">
+            <li>「So Win」はSuper Bowl LIXで公開されたNikeの新しいブランドアンセムです。<sup>[14]</sup></li>
+            <li>女性アスリートに向けられる「目立つな」「態度を出すな」といった社会的ノイズを正面から扱っています。<sup>[14]</sup></li>
+            <li>60秒のアンセムに加え、athlete extensions、静止画、ソーシャルメディアキャンペーンで構成されています。<sup>[14]</sup></li>
+            <li>Jordan Chiles、Caitlin Clark、Sabrina Ionescu、Sha'Carri Richardson、A'ja Wilson、Sophia Wilsonらが登場します。<sup>[14]</sup></li>
+          </ul>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="soft-card">
+            <h4>6つの観点での分析</h4>
+            <table>
+              <tr>
+                <th>課題設定</th>
+                <td>女性アスリートの活躍は広がっているのに、周囲の期待や固定観念が自己表現や評価の邪魔をする。この緊張をNikeがどう言語化するかが課題です。</td>
+              </tr>
+              <tr>
+                <th>顧客理解</th>
+                <td>「実力を出してもまだ雑音がある」という感情を捉え、勝つことや前に出ることを肯定してほしい層に刺さる設計です。</td>
+              </tr>
+              <tr>
+                <th>市場・競合</th>
+                <td>スポーツブランドが広く“応援”を語る中で、Nikeはより強く、勝利欲や自己主張を肯定する立場を取っています。立場の鮮明さ自体が差別化です。</td>
+              </tr>
+              <tr>
+                <th>STP</th>
+                <td>主対象は女性アスリートとその支持層。ポジションは「静かに励ますブランド」ではなく、「全力で勝ちに行く姿勢を正面から支持するブランド」です。</td>
+              </tr>
+              <tr>
+                <th>施策設計</th>
+                <td>Super Bowlで一気に認知を取り、続けて拡張動画・静止画・SNSで文脈を深める構成です。大きな舞台で話題化し、その後に理解を積み上げています。</td>
+              </tr>
+              <tr>
+                <th>KPIの置き方</th>
+                <td>広告想起、ブランド好意度、女性スポーツ支持層での共感度、SNS会話量、関連プロダクトやカテゴリーページへの流入などが考えられます。</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="soft-card">
+            <h4>この事例から学べること</h4>
+            <ul class="checklist">
+              <li>強いブランド広告は、商品説明より先に「どの立場を取るか」をはっきりさせます。</li>
+              <li>ターゲットの不満や抑圧を正面から言語化できると、メッセージの解像度が上がります。</li>
+              <li>マス広告は広く薄くするだけでなく、むしろ立場を鮮明にするためにも使えます。</li>
+            </ul>
+
+            <div class="note" style="margin-top: 12px;">
+              <strong>企画の型として再利用するなら</strong><br>
+              「顧客が普段は言い切れない不満や違和感を、ブランドが代わりに言葉にできないか」を考えると、ポジショニング設計に使えます。
+            </div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top: 18px;">
+          <strong>一次情報</strong>
+          <ul class="source-list">
+            <li>NIKE, Inc., <em>Nike’s New “So Win” Brand Anthem Celebrates the Power of Sport</em>.<sup>[14]</sup></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card case-card">
+        <h3>事例3: Spotify「Wrapped」(2025)</h3>
+        <p class="muted">型: 1st-party data活用 × パーソナライズ × 共有される年次イベント化</p>
+
+        <div class="note">
+          <strong>一次情報で確認できる事実</strong>
+          <ul class="source-list">
+            <li>Spotifyは2025 Wrappedを、ユーザーの1年のリスニングを現実世界にも広げる年次グローバルキャンペーンとして展開しています。<sup>[12]</sup></li>
+            <li>2025年版は「visual mixtape」デザインを採用し、7億人超のファンに向けた表現だと説明されています。<sup>[12]</sup></li>
+            <li>30以上の市場で50前後の設置物やポップアップを展開し、写真撮影やライブ体験などのリアル接点を作っています。<sup>[12]</sup></li>
+            <li>Wrapped PartyやFC Barcelonaとの連動など、友人・ファンコミュニティとの共有を強める仕掛けも含まれています。<sup>[12]</sup></li>
+          </ul>
+        </div>
+
+        <div class="grid-2" style="margin-top: 18px;">
+          <div class="soft-card">
+            <h4>6つの観点での分析</h4>
+            <table>
+              <tr>
+                <th>課題設定</th>
+                <td>音楽配信は日常に溶け込みやすい反面、年末に「今年の自分」として振り返る理由がなければ、ただの便利なツールで終わりやすい。そこで利用履歴を文化的なイベントに変えています。</td>
+              </tr>
+              <tr>
+                <th>顧客理解</th>
+                <td>人は音楽の好みを単なる再生履歴ではなく、自分らしさや仲間との会話の材料として扱います。Wrappedはその自己表現欲を使っています。</td>
+              </tr>
+              <tr>
+                <th>市場・競合</th>
+                <td>配信サービスは機能比較に寄りやすいですが、Spotifyは「私はこう聴いた」という物語に変えることで、比較軸そのものをずらしています。</td>
+              </tr>
+              <tr>
+                <th>STP</th>
+                <td>主対象は既存ユーザーと音楽ファンダム。ポジションは「音楽を聴く場所」だけでなく、「自分の音楽体験を語れる場所」です。</td>
+              </tr>
+              <tr>
+                <th>施策設計</th>
+                <td>アプリ内の個別体験を中心に、街中の設置物、パートナーシップ、共有機能、友人とのParty体験までつなげています。データがそのままクリエイティブ素材になっています。</td>
+              </tr>
+              <tr>
+                <th>KPIの置き方</th>
+                <td>Wrapped閲覧率、SNS共有率、再訪率、年末年始のアクティブ率、ブランド言及量、休眠ユーザーの再活性などが重要です。</td>
+              </tr>
+            </table>
+          </div>
+
+          <div class="soft-card">
+            <h4>この事例から学べること</h4>
+            <ul class="checklist">
+              <li>1st-party dataは分析用だけでなく、顧客が見たくなるコンテンツにもなります。</li>
+              <li>「結果を返す」だけでなく、「人に話したくなる形にする」と拡散しやすくなります。</li>
+              <li>アプリ内体験とリアルイベントをつなげると、デジタル施策が文化イベントに近づきます。</li>
+            </ul>
+
+            <div class="note" style="margin-top: 12px;">
+              <strong>企画の型として再利用するなら</strong><br>
+              顧客データがあるサービスなら、「集める」より先に「どう返すと顧客が喜ぶか」を考えると、CRMとブランド体験を一緒に強くできます。
+            </div>
+          </div>
+        </div>
+
+        <div class="note" style="margin-top: 18px;">
+          <strong>一次情報</strong>
+          <ul class="source-list">
+            <li>Spotify Newsroom, <em>How Our 2025 Wrapped Campaign Turns Your Year in Listening Into a Global Celebration</em>.<sup>[12]</sup></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="reference-section" id="references">
+      <h2>参考にした情報源</h2>
+      <p>
+        下の資料をもとに、初心者向けに要点を整理して日本語で再構成しています。
+        説明文そのものは本HTML用に書き直しています。
+      </p>
+      <ol class="ref-list">
+        <li>
+          American Marketing Association, <em>What is Marketing? — The Definition of Marketing</em>.<br>
+          <a href="https://www.ama.org/the-definition-of-marketing-what-is-marketing/">https://www.ama.org/the-definition-of-marketing-what-is-marketing/</a>
+        </li>
+        <li>
+          American Marketing Association, <em>What is Strategic Marketing? Definition, Importance, and Key Components</em>.<br>
+          <a href="https://www.ama.org/marketing-news/what-is-strategic-marketing-definition-importance-and-key-components/">https://www.ama.org/marketing-news/what-is-strategic-marketing-definition-importance-and-key-components/</a>
+        </li>
+        <li>
+          Albrecht, Gomez; Green, Mark; Hoffman, Linda. <em>Principles of Marketing</em>, OpenStax, 2023.<br>
+          Section 1.2, <em>The Marketing Mix and the 4Ps of Marketing</em>.<br>
+          <a href="https://openstax.org/books/principles-marketing/pages/1-2-the-marketing-mix-and-the-4ps-of-marketing">https://openstax.org/books/principles-marketing/pages/1-2-the-marketing-mix-and-the-4ps-of-marketing</a>
+        </li>
+        <li>
+          Albrecht, Gomez; Green, Mark; Hoffman, Linda. <em>Principles of Marketing</em>, OpenStax, 2023.<br>
+          Section 3.1, <em>Understanding Consumer Markets and Buying Behavior</em>.<br>
+          <a href="https://openstax.org/books/principles-marketing/pages/3-1-understanding-consumer-markets-and-buying-behavior">https://openstax.org/books/principles-marketing/pages/3-1-understanding-consumer-markets-and-buying-behavior</a>
+        </li>
+        <li>
+          Ohmae, Kenichi. <em>The Mind of the Strategist: The Art of Japanese Business</em>. McGraw-Hill, 1982.
+        </li>
+        <li>
+          Umbrex, <em>3Cs Framework (Company, Customer, Competitor – Ohmae)</em>.<br>
+          <a href="https://umbrex.com/resources/frameworks/marketing-frameworks/3cs-framework-company-customer-competitor-ohmae/">https://umbrex.com/resources/frameworks/marketing-frameworks/3cs-framework-company-customer-competitor-ohmae/</a>
+        </li>
+        <li>
+          Albrecht, Gomez; Green, Mark; Hoffman, Linda. <em>Principles of Marketing</em>, OpenStax, 2023.<br>
+          Section 5.6, <em>Product Positioning</em> and Chapter 5 Summary.<br>
+          <a href="https://openstax.org/books/principles-marketing/pages/5-6-product-positioning">https://openstax.org/books/principles-marketing/pages/5-6-product-positioning</a><br>
+          <a href="https://openstax.org/books/principles-marketing/pages/5-chapter-summary">https://openstax.org/books/principles-marketing/pages/5-chapter-summary</a>
+        </li>
+        <li>
+          Amazon Ads, <em>What is a Marketing Funnel? How they work, stages, and examples</em>.<br>
+          <a href="https://advertising.amazon.com/library/guides/marketing-funnel">https://advertising.amazon.com/library/guides/marketing-funnel</a>
+        </li>
+        <li>
+          Salesforce, <em>Customer Journey Mapping: A Complete Guide</em>.<br>
+          <a href="https://www.salesforce.com/marketing/engagement/journey-orchestration/customer-journey-mapping/">https://www.salesforce.com/marketing/engagement/journey-orchestration/customer-journey-mapping/</a>
+        </li>
+        <li>
+          Albrecht, Gomez; Green, Mark; Hoffman, Linda. <em>Principles of Marketing</em>, OpenStax, 2023.<br>
+          Section 2.4, <em>Marketing Plan Progress Using Metrics</em>.<br>
+          <a href="https://openstax.org/books/principles-marketing/pages/2-4-marketing-plan-progress-using-metrics">https://openstax.org/books/principles-marketing/pages/2-4-marketing-plan-progress-using-metrics</a>
+        </li>
+        <li>
+          Albrecht, Gomez; Green, Mark; Hoffman, Linda. <em>Principles of Marketing</em>, OpenStax, 2023.<br>
+          Section 2.3, <em>Purpose and Structure of the Marketing Plan</em>.<br>
+          <a href="https://openstax.org/books/principles-marketing/pages/2-3-purpose-and-structure-of-the-marketing-plan">https://openstax.org/books/principles-marketing/pages/2-3-purpose-and-structure-of-the-marketing-plan</a>
+        </li>
+        <li>
+          Spotify Newsroom, <em>How Our 2025 Wrapped Campaign Turns Your Year in Listening Into a Global Celebration</em>.<br>
+          <a href="https://newsroom.spotify.com/2025-12-03/wrapped-marketing-campaign/">https://newsroom.spotify.com/2025-12-03/wrapped-marketing-campaign/</a>
+        </li>
+        <li>
+          The Coca-Cola Company, <em>Iconic ‘Share a Coke’ is Back for a New Generation</em>.<br>
+          <a href="https://www.coca-colacompany.com/media-center/iconic-share-a-coke-is-back-for-a-new-generation">https://www.coca-colacompany.com/media-center/iconic-share-a-coke-is-back-for-a-new-generation</a>
+        </li>
+        <li>
+          NIKE, Inc., <em>Nike’s New “So Win” Brand Anthem Celebrates the Power of Sport</em>.<br>
+          <a href="https://about.nike.com/en/newsroom/releases/nike-so-win-brand-anthem">https://about.nike.com/en/newsroom/releases/nike-so-win-brand-anthem</a>
+        </li>
+      </ol>
+      <p class="footer-note">
+        注: ファネルやジャーニーには複数の流儀があります。この資料では、初学者が自己レビューしやすいように、認知・比較検討・購入・継続の4段階に簡略化しています。<sup>[8][9]</sup>
+        また、事例分析の一次情報として特に参照したのは <sup>[12][13][14]</sup> です。
+      </p>
+    </section>
+  </main>
+</body>
+</html>
